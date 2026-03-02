@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>A Message From The Universe | Divya</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700;900&family=Montserrat:ital,wght@1,300;1,600&family=Great+Vibes&display=swap" rel="stylesheet">
+    <style>
+        :root { --gold: #d4af37; --starlight: #ffffff; }
+        * { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+        body, html { width: 100%; height: 100%; overflow: hidden; background: #000; font-family: 'Cinzel Decorative', cursive; }
+
+        /* PREMIUM DYNAMIC INTRO */
+        #loader {
+            position: fixed; inset: 0; background: #000; z-index: 20000;
+            display: flex; flex-direction: column; align-items: center; justify-content: center;
+            transition: opacity 1.5s cubic-bezier(0.4, 0, 0.2, 1); text-align: center; padding: 30px;
+        }
+        .spinner { 
+            width: 45px; height: 45px; border: 1px solid rgba(212,175,55,0.1); border-top: 2px solid var(--gold); 
+            border-radius: 50%; animation: spin 1.2s linear infinite; margin-bottom: 40px; 
+            box-shadow: 0 0 15px rgba(212,175,55,0.2);
+        }
+        .intro-msg { 
+            color: #fff; font-family: 'Montserrat'; font-size: 1.1rem; font-style: italic; 
+            font-weight: 300; letter-spacing: 3px; margin-bottom: 20px; line-height: 1.6;
+            animation: emerge 2s ease-out forwards, breathe 3s ease-in-out infinite;
+            opacity: 0;
+        }
+        .load-text { 
+            color: var(--gold); font-family: 'Montserrat'; font-size: 0.6rem; 
+            letter-spacing: 8px; text-transform: uppercase; opacity: 0;
+            animation: emerge 2s ease-out 0.5s forwards;
+        }
+
+        @keyframes spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+        @keyframes emerge { 0% { opacity: 0; transform: translateY(20px); } 100% { opacity: 1; transform: translateY(0); } }
+        @keyframes breathe { 0%, 100% { text-shadow: 0 0 10px rgba(255,255,255,0); } 50% { text-shadow: 0 0 15px rgba(255,255,255,0.5); } }
+
+        /* PERSISTENT CONSTELLATION */
+        #constellation { position: fixed; top: 0; left: 0; width: 100%; height: 100%; z-index: 1; pointer-events: none; }
+
+        .stage {
+            position: fixed; inset: 0; display: none;
+            flex-direction: column; align-items: center; justify-content: center;
+            z-index: 10; padding: 20px; background: transparent; 
+        }
+
+        #stage1 { display: flex; background: radial-gradient(circle at center, rgba(0, 18, 32, 0.7) 0%, #000 100%); }
+        #stage2 { background: radial-gradient(circle at center, rgba(26, 15, 0, 0.7) 0%, #000 100%); }
+        #stage3 { background: radial-gradient(circle at center, rgba(38, 0, 0, 0.7) 0%, #000 100%); }
+        #stage4 { background: rgba(0, 0, 0, 0.5); } 
+
+        .symbol-wrap {
+            width: 140px; height: 140px; cursor: pointer;
+            display: flex; align-items: center; justify-content: center;
+            filter: drop-shadow(0 0 30px var(--gold));
+            transition: all 0.5s cubic-bezier(0.19, 1, 0.22, 1);
+            animation: float 4s infinite ease-in-out;
+            z-index: 20;
+        }
+        .symbol-wrap svg { width: 100%; height: 100%; fill: var(--gold); }
+        .symbol-wrap:active { transform: scale(0.6); filter: brightness(4); }
+
+        @keyframes float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-30px); } }
+
+        .description { margin-top: 50px; font-family: 'Montserrat', sans-serif; font-size: 0.85rem; letter-spacing: 12px; color: var(--gold); text-transform: uppercase; font-weight: 300; opacity: 0.8; text-align: center; }
+
+        #final-content { width: 95%; max-width: 900px; opacity: 0; text-align: center; z-index: 30; }
+        .show-final { opacity: 1 !important; transition: all 2.5s ease; }
+
+        h1 { color: var(--gold); font-size: 4.8rem; letter-spacing: 18px; margin-bottom: 40px; text-shadow: 0 0 40px rgba(212, 175, 55, 0.5); }
+        .msg-body { font-family: 'Montserrat', sans-serif; line-height: 2.3; color: #fff; font-size: 1.45rem; font-style: italic; font-weight: 300; }
+        .highlight { color: var(--gold); font-weight: 600; text-shadow: 0 0 10px var(--gold); }
+        .sig { font-family: 'Great Vibes', cursive; font-size: 5rem; color: var(--gold); margin-top: 60px; }
+
+        #nova { position: fixed; inset: 0; background: #fff; opacity: 0; pointer-events: none; z-index: 10000; }
+    </style>
+</head>
+<body onload="endLoader()">
+
+    <div id="loader">
+        <div class="spinner"></div>
+        <p class="intro-msg">Divya, the universe has a message for you...</p>
+        <p class="load-text">Aligning the Stars</p>
+    </div>
+
+    <canvas id="constellation"></canvas>
+    <div id="nova"></div>
+
+    <div id="stage1" class="stage">
+        <div class="symbol-wrap" onclick="ignite(1)">
+            <svg viewBox="0 0 100 100"><path d="M20,20 Q50,50 20,80 M80,20 Q50,50 80,80 M15,50 L85,50" stroke="currentColor" stroke-width="4" fill="none"/></svg>
+        </div>
+        <p class="description">The Soul of the Deep Tide</p>
+    </div>
+
+    <div id="stage2" class="stage">
+        <div class="symbol-wrap" onclick="ignite(2)">
+            <svg viewBox="0 0 100 100"><path d="M50,10 L55,45 L90,50 L55,55 L50,90 L45,55 L10,50 L45,45 Z" fill="currentColor"/></svg>
+        </div>
+        <p class="description">The Path of the Wayfarer Star</p>
+    </div>
+
+    <div id="stage3" class="stage">
+        <div class="symbol-wrap" onclick="ignite(3)">
+            <svg viewBox="0 0 100 100"><path d="M10,80 L20,30 L40,50 L50,20 L60,50 L80,30 L90,80 Z" fill="currentColor"/></svg>
+        </div>
+        <p class="description">The Spirit of the Unconquered</p>
+    </div>
+
+    <div id="stage4" class="stage">
+        <div id="final-content">
+            <h1>DIVYA</h1>
+            <div class="msg-body">
+                The stars of <span class="highlight">Revathi</span> have guided you through twenty years, but tonight, the galaxy bows to your light.
+                <br><br>
+                You’ve fought every battle with a resilience that is rare. You don't just dream; you conquer. You are a <span class="highlight">masterpiece in progress</span>. As you step into this new decade...
+                <br><br>
+                <span class="highlight">You deserve the absolute best</span> life has to offer. 
+                <br><br>
+                May your <span class="highlight">happiness</span> never be a visitor, but the very air you breathe.
+            </div>
+            <p class="sig">Happy Birthday, Princess ✨</p>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+    <script>
+        function endLoader() {
+            setTimeout(() => {
+                document.getElementById('loader').style.opacity = '0';
+                setTimeout(() => { document.getElementById('loader').style.display = 'none'; }, 1500);
+            }, 3500); // 3.5s gives her time to appreciate the dynamic intro
+        }
+
+        const canvas = document.getElementById('constellation');
+        const ctx = canvas.getContext('2d');
+        let dots = [];
+
+        function init() {
+            canvas.width = window.innerWidth; canvas.height = window.innerHeight;
+            dots = [];
+            for (let i = 0; i < 110; i++) {
+                dots.push({ x: Math.random()*canvas.width, y: Math.random()*canvas.height, vx: (Math.random()-0.5)*0.5, vy: (Math.random()-0.5)*0.5, r: Math.random()*2+1 });
+            }
+        }
+
+        function draw() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            ctx.fillStyle = "white";
+            dots.forEach(d => {
+                d.x += d.vx; d.y += d.vy;
+                if (d.x < 0 || d.x > canvas.width) d.vx *= -1;
+                if (d.y < 0 || d.y > canvas.height) d.vy *= -1;
+                ctx.beginPath(); ctx.arc(d.x, d.y, d.r, 0, Math.PI * 2); ctx.fill();
+            });
+            for (let i = 0; i < dots.length; i++) {
+                for (let j = i + 1; j < dots.length; j++) {
+                    let dist = Math.hypot(dots[i].x - dots[j].x, dots[i].y - dots[j].y);
+                    if (dist < 150) {
+                        ctx.strokeStyle = `rgba(212, 175, 55, ${1 - dist / 150})`;
+                        ctx.lineWidth = 0.8; ctx.beginPath(); ctx.moveTo(dots[i].x, dots[i].y); ctx.lineTo(dots[j].x, dots[j].y); ctx.stroke();
+                    }
+                }
+            }
+            requestAnimationFrame(draw);
+        }
+
+        window.addEventListener('resize', init);
+        init(); draw();
+
+        function ignite(n) {
+            const nova = document.getElementById('nova');
+            nova.style.transition = 'none'; nova.style.opacity = '1';
+            const colors = [['#00d4ff', '#fff'], ['#d4af37', '#fff'], ['#ff0000', '#d4af37']];
+            confetti({ particleCount: 500, spread: 200, origin: { y: 0.5 }, colors: colors[n-1], startVelocity: 75, gravity: 0.6, scalar: 1.4 });
+
+            setTimeout(() => {
+                nova.style.transition = 'opacity 1.2s ease-out'; nova.style.opacity = '0';
+                document.getElementById(`stage${n}`).style.display = 'none';
+                document.getElementById(`stage${n+1}`).style.display = 'flex';
+                if (n === 3) {
+                    setTimeout(() => {
+                        document.getElementById('final-content').classList.add('show-final');
+                        const end = Date.now() + (15 * 1000);
+                        (function frame() {
+                            confetti({ particleCount: 4, angle: 60, spread: 55, origin: { x: 0 }, colors: ['#d4af37', '#ffffff'] });
+                            confetti({ particleCount: 4, angle: 120, spread: 55, origin: { x: 1 }, colors: ['#d4af37', '#ffffff'] });
+                            if (Date.now() < end) requestAnimationFrame(frame);
+                        }());
+                    }, 500);
+                }
+            }, 50);
+        }
+    </script>
+</body>
+                                         </html>
